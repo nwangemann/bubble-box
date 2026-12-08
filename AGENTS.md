@@ -62,7 +62,7 @@ A zen toy. Hold the screen to grow a bubble; release to send it into a box whose
 
 ## Read before working
 
-1. `dev/plan.md`: next step. Do one step per session. `dev/` holds the process notes (plan, reviews); it is git-ignored and never linked from committed files.
+1. `dev/plan.md`: next step. `dev/` holds the process notes (plan, reviews); it is git-ignored and never linked from committed files.
 2. [docs/architecture.md](docs/architecture.md): only when touching core or scene.
 3. [docs/extending.md](docs/extending.md): when adding a style, box or feel.
 4. [docs/vision.md](docs/vision.md): for any visible change.
@@ -87,4 +87,4 @@ A zen toy. Hold the screen to grow a bubble; release to send it into a box whose
 1. Remove temporary probes and logging, then run `npm run check`.
 2. Delete the simulators, servers and scratch files this session made. Leave any it did not make: other sessions may be using them. Need a simulator while all are in use? Create one, and delete it here.
 3. Move the step to **Built** in `dev/plan.md`, add what only a person can verify to section 10, and move **Next**.
-4. End with one line to start the next session, such as "Execute step 1.1 from dev/plan.md", with one short sentence on what that step is and its phase, and say what is uncommitted, unfinished or unverified.
+4. Say what is uncommitted, unfinished or unverified.
