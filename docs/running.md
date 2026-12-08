@@ -1,9 +1,9 @@
 # Running
 
-Needs Node 22.13+, 24.3+ or 26+, and Xcode with an iOS simulator for native builds. On the development Mac, Node is in `~/.local/node` and not on the shell path, so each new terminal starts with:
+Needs Node 22.13+, 24.3+ or 26+, and Xcode with an iOS simulator for native builds. If Node is installed outside the shell path, each new terminal starts with:
 
 ```bash
-export PATH="$HOME/.local/node/bin:/opt/homebrew/bin:$PATH" LANG=en_US.UTF-8
+export PATH="<your Node bin folder>:/opt/homebrew/bin:$PATH" LANG=en_US.UTF-8
 ```
 
 - `npm run ios -- --port 8090`: build and run on the simulator. The port avoids 8081, which other projects often hold.
@@ -22,7 +22,7 @@ A preview, not the app: Glass is always still, there are no haptics on an iPhone
 
 ## Native builds
 
-Expo Go is not used. Rebuild after adding native code. `npx expo prebuild` regenerates `ios/`; then recreate `ios/.xcode.env.local` with `export NODE_BINARY=$HOME/.local/node/bin/node` (or wherever Node is).
+Expo Go is not used. Rebuild after adding native code. `npx expo prebuild` regenerates `ios/`; then recreate `ios/.xcode.env.local` with `export NODE_BINARY=$(command -v node)`.
 
 Launch the dev build once: opening its deep link right after launching loads the app twice and leaves the splash showing.
 
