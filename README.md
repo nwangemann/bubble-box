@@ -53,26 +53,21 @@ Touch, physics and drawing all run on the UI thread, so there is no bridge betwe
 - **Sound with no audio files** ([ADR 4](docs/adr/0004-sound.md)). Tones are synthesised from sine partials at launch, written as WAVs and pitched by playback rate, snapped to a pentatonic scale so overlapping tones agree.
 - **A browser preview from the same code** ([ADR 3](docs/adr/0003-web-preview.md)). Skia runs on CanvasKit; only the start-up and storage differ. Useful for trying the app on a phone without a native build, and deployed as the [live demo](https://nwangemann.github.io/bubble-box/) ([ADR 5](docs/adr/0005-github-pages-demo.md)).
 
-## Run and test
+## Run it
 
 Needs Node 22.13+, 24.3+ or 26+ and, for native builds, Xcode with an iOS simulator.
 
 ```bash
 npm install
 npm run ios        # development build on the simulator
-npm run check      # types, lint, formatting and 234 unit tests
 npm run web:build && npm run web:serve   # browser preview on port 8098
 ```
 
-More in [docs/running.md](docs/running.md).
+Running on a phone, native builds and the checks are in [docs/running.md](docs/running.md).
 
 ## Status
 
-Phase 1 is complete and tagged `v0.1.0`. The calm room, Showdown, 8-ball and sound are built and checked in tests, the iOS simulator and the browser preview. Feel, haptics, sound and frame time on a physical phone have not yet been judged. Showdown trails and liquid-filled bubbles are the likely next steps.
-
-## Built with an AI agent
-
-Bubble Box was written largely by an AI coding agent (Claude Code), steered by a person through written instructions, decision records and a plan of session-sized steps. [docs/ai-workflow.md](docs/ai-workflow.md) explains how, and what was verified by the agent versus left to a person.
+Version 0.1.0. The calm room, Showdown, 8-ball and sound are built. Feel, haptics, sound and frame time have not yet been judged on a physical phone.
 
 ## Docs
 
@@ -81,9 +76,8 @@ Bubble Box was written largely by an AI coding agent (Claude Code), steered by a
 - [Settings and defaults](docs/settings.md)
 - [8-ball design and rules](docs/pool.md)
 - [Adding a bubble, box, effect or arena](docs/extending.md)
-- [Running](docs/running.md)
-
-Agents start at [AGENTS.md](AGENTS.md).
+- [Running and development](docs/running.md)
+- [How it was built with an AI agent](docs/ai-workflow.md)
 
 ## Licence
 

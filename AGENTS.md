@@ -66,7 +66,7 @@ A zen toy. Hold the screen to grow a bubble; release to send it into a box whose
 2. [docs/architecture.md](docs/architecture.md): only when touching core or scene.
 3. [docs/extending.md](docs/extending.md): when adding a style, box or feel.
 4. [docs/vision.md](docs/vision.md): for any visible change.
-5. [docs/running.md](docs/running.md): before running npm, pod or simulator commands.
+5. [docs/running.md](docs/running.md): before running npm, pod or simulator commands. It is also where development detail goes that the README must not hold.
 6. [docs/settings.md](docs/settings.md): when touching options or defaults.
 7. [docs/pool.md](docs/pool.md): when working on 8-ball.
 
@@ -74,6 +74,7 @@ A zen toy. Hold the screen to grow a bubble; release to send it into a box whose
 
 - `src/core` imports no React, Skia or Expo. Every function there starts with `'worklet'`, and is defined above anything that calls it: worklets capture what exists when they are defined, so no forward calls or mutual recursion. Nor default parameter values that name anything outside the function: the worklet does not capture them, and only the UI thread fails, not tests.
 - Tunable numbers live in `src/config`, not inline.
+- `README.md` is the front page, for visitors and users only: what the project is, what it does, how to use and run it, data credits, known limits in a user's words, docs links, licence. Checks, tests, CI, release steps, upkeep scripts, debug flags, repository layout, and anything about agents, plans or how something was verified go in `docs/running.md`, never in the README.
 - Nothing in the frame loop goes through React state.
 - No new dependency without an ADR in `docs/adr`. No physics or 3D engine (ADR 1).
 - Update the matching doc in the same change. Project docs (architecture, systems, ADRs, settings, README) are committed; plans, reviews and other process notes go in `dev/`, which is not.
